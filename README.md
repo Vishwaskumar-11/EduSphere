@@ -1,4 +1,4 @@
-# 🎓 Student Management Portal
+# EduSphere
 
 A web-based Student Management Portal built with **Python, Flask, SQLite, HTML, and CSS**. The application provides an easy interface for managing student records, authentication, dashboards, and attendance-related features.
 
