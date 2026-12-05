@@ -1,197 +1,180 @@
-# EduSphere
+# 🎓 EduSphere
+### Smart Academic Management System
 
-A web-based Student Management Portal built with **Python, Flask, SQLite, HTML, and CSS**. The application provides an easy interface for managing student records, authentication, dashboards, and attendance-related features.
+EduSphere is a web-based academic management system developed using Python, Flask, and SQLite. It provides a simple platform to manage student records, attendance, academic marks, and other academic activities.
 
----
-
-## 📖 Overview
-
-The Student Management Portal is designed to simplify student record management for educational institutions. It allows administrators to manage student information while providing separate interfaces for administrators and students.
+The main aim of this project is to make academic record management easier, faster, and more organized.
 
 ---
+
+## 📌 Project Overview
+
+EduSphere is designed to simplify daily academic management tasks through a user-friendly web interface. It provides separate access for administrators and students, allowing them to manage and view academic information efficiently.
 
 ## ✨ Features
 
-- 🔐 Admin Login
-- 👨‍🎓 Student Login
-- ➕ Add Student
-- ✏️ Edit Student Information
-- 📋 View Student Records
-- 👨‍💼 Admin Dashboard
-- 👨‍🎓 Student Dashboard
-- 📅 Attendance Module
-- 💾 SQLite Database Integration
-- 📱 Responsive User Interface
+### 👨‍💼 Admin Features
+- Secure Admin Login
+- Admin Dashboard
+- Add New Students
+- View All Students
+- Edit Student Details
+- Delete Student Records
+- Search Students
+- Manage Student Attendance
+- View Attendance Reports
+- Manage Student Marks
+- View Academic Performance
 
----
+### 🎓 Student Features
+- Student Login
+- Student Hub
+- View Personal Details
+- View Attendance Records
+- View Subject-wise Marks
+- Check Academic Performance
+- Secure Logout
 
-## 🛠️ Tech Stack
+## 🛠️ Technologies Used
 
 | Technology | Purpose |
-|------------|---------|
-| Python | Backend |
+|---|---|
+| Python | Backend Programming |
 | Flask | Web Framework |
-| SQLite | Database |
-| HTML5 | Frontend Structure |
-| CSS3 | Styling |
+| SQLite | Database Management |
+| HTML | Web Page Structure |
+| CSS | Styling and Design |
+| Jinja2 | Template Rendering |
+| Git & GitHub | Version Control |
+
+## 📸 Project Screenshots
+
+### 1. Home Page
+![EduSphere Home Page](home.png)
+
+### 2. Admin Dashboard
+![EduSphere Admin Dashboard](admin.png)
+
+### 3. Student Hub
+![EduSphere Student Hub](student.png)
 
 ---
 
 ## 📂 Project Structure
 
 ```text
-StudentManagementPortal/
+EduSphere/
 │
 ├── app.py
 ├── database.py
-├── templates/
-│   ├── index.html
-│   ├── login.html
-│   ├── student_login.html
-│   ├── admin_dashboard.html
-│   ├── student_dashboard.html
-│   ├── students.html
-│   ├── attendance.html
-│   ├── add_student.html
-│   ├── edit_student.html
-│   ├── about.html
-│   └── contact.html
+├── students.db
+├── requirements.txt
+├── README.md
 │
 ├── static/
 │   └── css/
 │       └── style.css
 │
-└── README.md
+└── templates/
+    ├── index.html
+    ├── login.html
+    ├── student_login.html
+    ├── admin_dashboard.html
+    ├── student_dashboard.html
+    ├── add_student.html
+    ├── edit_student.html
+    ├── students.html
+    ├── attendance.html
+    ├── attendance_report.html
+    └── admin_marks.html
 ```
 
----
+## ⚙️ Installation and Setup
 
-# 🚀 Getting Started
+Follow these steps to run EduSphere on your local machine.
 
-## Clone the Repository
+### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/Vishwaskumar-11/StudentManagementPortal.git
+git clone https://github.com/Vishwaskumar-11/EduSphere.git
 ```
 
-## Navigate to the Project
+### Step 2: Open Project Folder
 
 ```bash
-cd StudentManagementPortal
+cd EduSphere
 ```
 
-## Create Virtual Environment
+### Step 3: Create Virtual Environment
 
 ```bash
-python -m venv venv
+python3 -m venv venv
 ```
 
-## Activate Virtual Environment
+### Step 4: Activate Virtual Environment
 
-### Windows
-
-```bash
-venv\Scripts\activate
-```
-
-### macOS / Linux
+For macOS/Linux:
 
 ```bash
 source venv/bin/activate
 ```
 
-## Install Dependencies
+For Windows:
 
 ```bash
-pip install flask
+venv\Scripts\activate
 ```
 
-## Run the Application
+### Step 5: Install Required Packages
+
+```bash
+pip install -r requirements.txt
+```
+
+### Step 6: Run the Application
 
 ```bash
 python app.py
 ```
 
-Open your browser:
+Open your browser and visit:
 
-```
+```text
 http://127.0.0.1:5000
-
 ```
 
----
+## 🎯 Project Objectives
 
-# 📸 Project Preview
+- To develop a simple academic management platform.
+- To reduce manual student record management.
+- To maintain attendance records digitally.
+- To manage student marks and academic performance.
+- To provide separate dashboards for administrators and students.
+- To improve the accessibility and organization of academic information.
 
-### Home Page
+## 🚀 Future Enhancements
 
-> Add screenshot here
-
-### Admin Dashboard
-
-> Add screenshot here
-
-### Student Dashboard
-
-> Add screenshot here
-
-### Attendance Page
-
-> Add screenshot here
-
----
-
-# 🎯 Future Enhancements
-
-- Attendance Reports
-- Student Search
-- Filter Students
-- Export to Excel
-- PDF Report Generation
-- Password Encryption
+- Teacher Login and Management
+- Online Assignment Management
+- Fee Management System
+- Automated Report Generation
 - Email Notifications
-- Role-Based Authentication
-- Cloud Deployment
+- Improved Security and User Authentication
 
----
-
-# 🤝 Contributing
-
-Contributions are welcome.
-
-1. Fork the repository
-2. Create a feature branch
-
-```bash
-git checkout -b feature-name
-```
-
-3. Commit your changes
-
-```bash
-git commit -m "Add new feature"
-```
-
-4. Push to GitHub
-
-```bash
-git push origin feature-name
-```
-
-5. Open a Pull Request
-
----
-
-# 👨‍💻 Author
+## 👨‍💻 Developer
 
 **Vishwas Kumar**
 
-- 🎓 B.Tech CSE Student
-- 🔗 GitHub: https://github.com/Vishwaskumar-11
-- 💼 LinkedIn: https://www.linkedin.com/in/vishwas-kumar-3427a23b8/
+B.Tech – Computer Science and Engineering
+
+Aligarh College of Engineering and Technology
+
+**GitHub:** [Vishwaskumar-11](https://github.com/Vishwaskumar-11)
+
+**LinkedIn:** [Vishwas Kumar](https://www.linkedin.com/in/vishwas-kumar-3427a23b8/)
 
 ---
 
-# ⭐ Support
+*Developed as an academic mini project using Python, Flask, and SQLite.*
 
-If you found this project useful, please consider giving it a **Star ⭐** on GitHub.
+© 2026 EduSphere. All Rights Reserved.implified.**
