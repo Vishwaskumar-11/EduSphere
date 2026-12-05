@@ -1,59 +1,109 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Add Student</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add New Student</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
 
-    <h1>Add New Student</h1>
-<form action="/add-student" method="POST">
+    <nav>
+        <h2>🎓 Student Management Portal</h2>
+    </nav>
 
-<label>Student Name</label><br>
-<input
-    type="text"
-    name="student_name"
-    placeholder="Enter Student Name"
-    required
-    minlength="3"><br><br>
+    <div class="hero">
 
-<label>Roll Number</label><br>
-<input
-    type="text"
-    name="roll_number"
-    placeholder="Enter Roll Number"
-    required
-    minlength="3"><br><br>
+        <div class="dashboard-card">
 
-<label>Course</label><br>
-<input
-    type="text"
-    name="course"
-    placeholder="Enter Course"
-    required
-    minlength="3"><br><br>
-<label>Password</label>
-<input type="password" name="password" placeholder="Enter Password" required>
+            <h1>➕ Add New Student</h1>
 
-    <button type="submit">Save Student</button>
+            <form action="{{ url_for('add_student') }}" method="POST">
 
-</form>
+                <label>Student Name</label>
+                <input
+                    type="text"
+                    name="student_name"
+                    placeholder="Enter Student Name"
+                    pattern="[A-Za-z ]{3,}"
+                    title="Name should contain only letters and spaces."
+                    minlength="3"
+                    required
+                >
+
+                <label>Roll Number</label>
+                <input
+                    type="text"
+                    name="roll_number"
+                    placeholder="Enter Roll Number"
+                    pattern="[A-Za-z0-9-]{3,}"
+                    title="Roll number can contain letters, numbers and hyphens."
+                    minlength="3"
+                    required
+                >
+
+                <label>Course</label>
+                <input
+                    type="text"
+                    name="course"
+                    placeholder="Enter Course"
+                    pattern="[A-Za-z ]{3,}"
+                    title="Course should contain only letters and spaces."
+                    minlength="3"
+                    required
+                >
+
+                <label>Current Semester</label>
+
+                <select name="semester" required>
+                    <option value="">Select Semester</option>
+                    <option value="1st Semester">1st Semester</option>
+                    <option value="2nd Semester">2nd Semester</option>
+                    <option value="3rd Semester">3rd Semester</option>
+                    <option value="4th Semester">4th Semester</option>
+                    <option value="5th Semester">5th Semester</option>
+                    <option value="6th Semester">6th Semester</option>
+                    <option value="7th Semester">7th Semester</option>
+                    <option value="8th Semester">8th Semester</option>
+                </select>
+
+                <label>Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter Student Password"
+                    required
+                >
+
+                <br><br>
+
+                <button type="submit">Save Student</button>
+
+            </form>
+
+            <br>
+
+            <a href="{{ url_for('admin_dashboard') }}">
+                <button type="button">Back to Dashboard</button>
+            </a>
+
+        </div>
+
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="{{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
 
 </body>
 </html>
-{% with messages = get_flashed_messages(with_categories=true) %}
-
-    {% if messages %}
-
-        {% for category, message in messages %}
-
-            <div class="{{ category }}">
-                {{ message }}
-            </div>
-
-        {% endfor %}
-
-    {% endif %}
-
-{% endwith %}

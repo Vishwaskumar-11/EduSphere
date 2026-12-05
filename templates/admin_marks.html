@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Student Marks</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <h2>📊 Manage Student Marks</h2>
+    </nav>
+
+    <div class="hero">
+        <div class="dashboard-card">
+            <h2>Enter / Update Marks</h2>
+
+            <form method="POST">
+
+                <label>Select Student</label>
+                <select name="student_id" required>
+                    <option value="">Choose Student</option>
+                    {% for student in students %}
+                    <option value="{{ student[0] }}">
+                        {{ student[1] }} - {{ student[2] }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Subject Name</label>
+                <input type="text" name="subject_name"
+                       placeholder="Enter subject name" required>
+
+                <label>Maximum Marks</label>
+                <input type="number" name="max_marks"
+                       min="1" placeholder="e.g. 100" required>
+
+                <label>Obtained Marks</label>
+                <input type="number" name="obtained_marks"
+                       min="0" placeholder="Enter obtained marks" required>
+
+                <button type="submit">Save Marks</button>
+
+            </form>
+
+            <br>
+            <a href="{{ url_for('admin_dashboard') }}">
+                <button type="button">Back to Dashboard</button>
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

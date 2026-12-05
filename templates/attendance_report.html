@@ -1,58 +1,68 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Attendance Report</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
 
-<div class="container">
+    <nav>
+        <h2>📊 Attendance Report</h2>
+    </nav>
 
-    <h1>📊 Attendance Report</h1>
+    <div class="hero">
 
-    <table border="1">
+        <h1>Student Attendance Summary</h1>
 
-        <tr>
-            <th>Total Students</th>
-            <td>{{ total }}</td>
-        </tr>
+        <div class="login-container">
 
-        <tr>
-            <th>Total Attendance Records</th>
-            <td>{{ attendance }}</td>
-        </tr>
+            <div class="login-card">
+                <h2>Total Students</h2>
+                <h1>{{ total }}</h1>
+            </div>
 
-        <tr>
-            <th>Present Today</th>
-            <td>{{ present }}</td>
-        </tr>
+            <div class="login-card">
+                <h2>Total Records</h2>
+                <h1>{{ attendance }}</h1>
+            </div>
 
-        <tr>
-            <th>Absent Today</th>
-            <td>{{ absent }}</td>
-        </tr>
+            <div class="login-card">
+                <h2>Present Today</h2>
+                <h1>{{ present }}</h1>
+            </div>
 
-        <tr>
-            <th>Present %</th>
-            <td>{{ present_percent }}%</td>
-        </tr>
+            <div class="login-card">
+                <h2>Absent Today</h2>
+                <h1>{{ absent }}</h1>
+            </div>
 
-        <tr>
-            <th>Absent %</th>
-            <td>{{ absent_percent }}%</td>
-        </tr>
+            <div class="login-card">
+                <h2>Present Percentage</h2>
+                <h1>{{ present_percent }}%</h1>
+            </div>
 
-    </table>
+            <div class="login-card">
+                <h2>Absent Percentage</h2>
+                <h1>{{ absent_percent }}%</h1>
+            </div>
 
-    <br>
+        </div>
 
-    <a href="{{ url_for('admin_dashboard') }}">
-        <button>⬅ Back to Dashboard</button>
-    </a>
+        <br>
 
-</div>
+        <a href="{{ url_for('admin_dashboard') }}">
+            <button>⬅ Back to Dashboard</button>
+        </a>
+
+    </div>
 
 </body>
 </html>

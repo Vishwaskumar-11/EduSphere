@@ -4,73 +4,403 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Dashboard</title>
+
+    <title>Student Dashboard 🎓 </title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .student-container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        /* Navigation */
+
+        .student-nav {
+            background: #1e3c72;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 5%;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .student-nav h2 {
+            color: white;
+            margin: 0;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .nav-actions button {
+            width: auto;
+            padding: 10px 20px;
+            font-size: 14px;
+            background: white;
+            color: #1e3c72;
+        }
+
+        .nav-actions button:hover {
+            background: #e8efff;
+        }
+
+        /* Welcome Section */
+
+        .student-welcome {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .student-welcome h1 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
+
+        .student-welcome p {
+            font-size: 16px;
+        }
+
+        /* Section Heading */
+
+        .section-heading {
+            color: #1e3c72;
+            margin: 35px 0 20px;
+            text-align: left;
+        }
+
+        /* Student Details */
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .profile-item {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border-left: 5px solid #1e3c72;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.10);
+        }
+
+        .profile-item h3 {
+            color: #1e3c72;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .profile-item p {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Common Cards */
+
+        .student-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-top: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.10);
+            overflow-x: auto;
+        }
+
+        .student-card h2 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+        }
+
+        /* Tables */
+
+        .student-card table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .student-card table th {
+            background: #1e3c72;
+            color: white;
+            padding: 15px;
+        }
+
+        .student-card table td {
+            padding: 14px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .student-card table tr:nth-child(even) {
+            background: #f4f7fc;
+        }
+
+        /* Percentage */
+
+        .percentage-box {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 22px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .percentage-box h3 {
+            color: white;
+            font-size: 23px;
+        }
+
+        .empty-message {
+            padding: 20px;
+            color: #666;
+            background: #f4f7fc;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 650px) {
+
+            .student-container {
+                width: 95%;
+                padding: 10px;
+            }
+
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .student-nav {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .student-card {
+                padding: 15px;
+            }
+
+            .student-card table {
+                min-width: 450px;
+            }
+
+        }
+
+    </style>
+
 </head>
 
 <body>
 
-    <nav>
-        <h2>🎓 Student Dashboard</h2>
-    </nav>
+    <!-- Navigation -->
 
-    <div class="hero">
+    <nav class="student-nav">
 
-        <h1>Welcome {{ student[1] }}</h1>
+        <h2>🎓 Student Hub</h2>
 
-        <div class="dashboard-card">
+        <div class="nav-actions">
 
-            <h2>👨‍🎓 Student Details</h2>
+            <button type="button" onclick="shareProfile()">
+                🔗 Share
+            </button>
 
-            <p><b>Name:</b> {{ student[1] }}</p>
-            <p><b>Roll Number:</b> {{ student[2] }}</p>
-            <p><b>Course:</b> {{ student[3] }}</p>
+            <a href="{{ url_for('student_logout') }}">
+                <button type="button">🚪 Logout</button>
+            </a>
 
         </div>
 
-        <br>
+    </nav>
 
-        <div class="dashboard-card">
 
-            <h2>📅 Attendance History</h2>
+    <div class="student-container">
 
-            {% if attendance %}
+        <!-- Welcome -->
 
-            <table border="1" cellpadding="10" cellspacing="0">
+        <div class="student-welcome">
 
-                <tr>
-                    <th>Date</th>
-                    <th>Status</th>
-                </tr>
+            <h1>Welcome, {{ student[1] }}!</h1>
 
-                {% for record in attendance %}
+            <p>“Your Learning Journey, All in One Place.”</p>
 
-                <tr>
-                    <td>{{ record[0] }}</td>
-                    <td>{{ record[1] }}</td>
-                </tr>
+        </div>
 
-                {% endfor %}
 
-            </table>
+        <!-- Student Details -->
+
+        <h2 class="section-heading">👨‍🎓 Student Profile</h2>
+
+        <div class="profile-grid">
+
+            <div class="profile-item">
+                <h3>Student Name</h3>
+                <p>{{ student[1] }}</p>
+            </div>
+
+            <div class="profile-item">
+                <h3>Roll Number</h3>
+                <p>{{ student[2] }}</p>
+            </div>
+
+            <div class="profile-item">
+                <h3>Course</h3>
+                <p>{{ student[3] }}</p>
+            </div>
+
+            <div class="profile-item">
+                <h3>Current Semester</h3>
+                <p>{{ student[5] }}</p>
+            </div>
+
+        </div>
+
+
+        <!-- Academic Performance -->
+
+        <h2 class="section-heading">📊 Academic Performance</h2>
+
+        <div class="student-card">
+
+            <h2>📝 Subject-wise Marks</h2>
+
+            {% if marks %}
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Maximum Marks</th>
+                            <th>Obtained Marks</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for record in marks %}
+
+                        <tr>
+                            <td>{{ record[0] }}</td>
+                            <td>{{ record[1] }}</td>
+                            <td>{{ record[2] }}</td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+                <div class="percentage-box">
+
+                    <h3>Overall Percentage: {{ percentage }}%</h3>
+
+                </div>
 
             {% else %}
 
-            <p>No attendance records available.</p>
+                <div class="empty-message">
+                    Marks have not been uploaded yet.
+                </div>
 
             {% endif %}
 
         </div>
 
-        <br><br>
 
-        <a href="{{ url_for('home') }}">
-            <button>🚪 Logout</button>
-        </a>
+        <!-- Attendance History -->
+
+        <h2 class="section-heading">📅 Attendance History</h2>
+
+        <div class="student-card">
+
+            <h2>Attendance Records</h2>
+
+            {% if attendance %}
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for record in attendance %}
+
+                        <tr>
+                            <td>{{ record[0] }}</td>
+                            <td>{{ record[1] }}</td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            {% else %}
+
+                <div class="empty-message">
+                    No attendance records available.
+                </div>
+
+            {% endif %}
+
+        </div>
 
     </div>
 
-</body>
 
+    <!-- Share Profile Script -->
+
+    <script>
+
+        function shareProfile() {
+
+            const profile = `Student Profile
+Name: {{ student[1] }}
+Roll Number: {{ student[2] }}
+Course: {{ student[3] }}
+Semester: {{ student[5] }}`;
+
+            if (navigator.share) {
+
+                navigator.share({
+                    title: "Student Profile",
+                    text: profile
+                });
+
+            } else if (navigator.clipboard) {
+
+                navigator.clipboard.writeText(profile)
+                    .then(() => alert("Student profile copied!"))
+                    .catch(() => alert("Unable to share profile."));
+
+            } else {
+
+                alert("Sharing is not supported in this browser.");
+
+            }
+
+        }
+
+    </script>
+
+</body>
 </html>

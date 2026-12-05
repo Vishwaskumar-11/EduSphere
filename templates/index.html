@@ -1,10 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Management Portal</title>
+
+    <title>EduSphere 🎓 | Academic Management System</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
@@ -12,50 +14,49 @@
 <body>
 
     <nav>
-
-        <h2>🎓 Student Management Portal</h2>
+        <h2>🎓 EduSphere</h2>
 
         <a href="{{ url_for('home') }}">Home</a>
         <a href="{{ url_for('about') }}">About</a>
         <a href="{{ url_for('contact') }}">Contact</a>
-
     </nav>
 
     <div class="container">
 
         <div class="hero">
 
-            <h1>Welcome to Student Management Portal</h1>
+            <h1>Welcome to EduSphere 🎓</h1>
 
             <p>
-
-                A complete Student Management System developed using
-                <b>Python</b>, <b>Flask</b> and <b>SQLite Database</b>.
+                Your Academic World, Simplified.
 
                 <br><br>
 
-                Manage student records, attendance, dashboards and reports
-                through a simple and secure web application.
+                A unified platform designed to simplify academic
+                management and bring everything together in one place.
 
+                <br><br>
+
+                Manage student records, track attendance, monitor
+                academic performance and access important reports
+                through a simple and user-friendly platform.
             </p>
 
         </div>
 
         <div class="login-container">
 
-            <!-- Admin Card -->
+            <!-- Admin Panel -->
 
             <div class="login-card">
 
                 <h2>👨‍💼 Admin Panel</h2>
 
                 <p>
-
                     ✔ Admin Dashboard <br>
                     ✔ Student Management <br>
                     ✔ Attendance Management <br>
                     ✔ Reports & Statistics
-
                 </p>
 
                 <a href="{{ url_for('login') }}">
@@ -64,19 +65,17 @@
 
             </div>
 
-            <!-- Student Card -->
+            <!-- Student Panel -->
 
             <div class="login-card">
 
                 <h2>👨‍🎓 Student Panel</h2>
 
                 <p>
-
-                    ✔ Student Dashboard <br>
+                    ✔ Student Hub <br>
                     ✔ Attendance History <br>
                     ✔ Personal Information <br>
-                    ✔ Secure Login
-
+                    ✔ Academic Performance
                 </p>
 
                 <a href="{{ url_for('student_login') }}">
@@ -90,10 +89,7 @@
     </div>
 
     <footer>
-
-        © 2026 Student Management Portal |
-        Developed using Python, Flask & SQLite
-
+        © 2026 EduSphere | Developed using Python, Flask & SQLite
     </footer>
 
 </body>

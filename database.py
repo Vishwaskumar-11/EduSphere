@@ -23,6 +23,37 @@ def create_database():
         )
     """)
 
+    # Add Semester Column
+    cursor.execute("PRAGMA table_info(students)")
+    columns = [column[1] for column in cursor.fetchall()]
+
+    if "semester" not in columns:
+        cursor.execute("""
+            ALTER TABLE students
+            ADD COLUMN semester TEXT DEFAULT 'Not Set'
+        """)
+
+    # Create Marks Table
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS marks(
+
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+            student_id INTEGER NOT NULL,
+
+            subject_name TEXT NOT NULL,
+
+            max_marks INTEGER NOT NULL,
+
+            obtained_marks INTEGER NOT NULL,
+
+            FOREIGN KEY(student_id) REFERENCES students(id),
+
+            UNIQUE(student_id, subject_name)
+
+        )
+    """)
+
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS admins(
 
@@ -61,22 +92,21 @@ def create_database():
 
     print("Database Created Successfully!")
 
-def save_student(name, roll_number, course, password):
+def save_student(name, roll_number, course, password, semester):
 
     conn = sqlite3.connect(DATABASE)
     cursor = conn.cursor()
 
     cursor.execute("""
-    INSERT INTO students
-    (name, roll_number, course, password)
-
-    VALUES(?,?,?,?)
-    """,
-    (
+        INSERT INTO students
+        (name, roll_number, course, password, semester)
+        VALUES (?, ?, ?, ?, ?)
+    """, (
         name,
         roll_number,
         course,
-        password
+        password,
+        semester
     ))
 
     conn.commit()
@@ -98,25 +128,23 @@ def get_all_students():
     conn.close()
 
     return students
-
-def update_student(id, name, roll_number, course):
+def update_student(id, name, roll_number, course, semester):
 
     conn = sqlite3.connect(DATABASE)
     cursor = conn.cursor()
 
     cursor.execute("""
-    UPDATE students
-
-    SET name=?,
-        roll_number=?,
-        course=?
-
-    WHERE id=?
-    """,
-    (
+        UPDATE students
+        SET name=?,
+            roll_number=?,
+            course=?,
+            semester=?
+        WHERE id=?
+    """, (
         name,
         roll_number,
         course,
+        semester,
         id
     ))
 
@@ -302,3 +330,38 @@ def total_attendance_records():
     conn.close()
 
     return total             
+def save_marks(student_id, subject_name, max_marks, obtained_marks):
+
+    conn = sqlite3.connect(DATABASE)
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        INSERT INTO marks
+        (student_id, subject_name, max_marks, obtained_marks)
+        VALUES (?, ?, ?, ?)
+        ON CONFLICT(student_id, subject_name)
+        DO UPDATE SET
+            max_marks=excluded.max_marks,
+            obtained_marks=excluded.obtained_marks
+    """, (student_id, subject_name, max_marks, obtained_marks))
+
+    conn.commit()
+    conn.close()
+
+
+def get_student_marks(student_id):
+
+    conn = sqlite3.connect(DATABASE)
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT subject_name, max_marks, obtained_marks
+        FROM marks
+        WHERE student_id=?
+        ORDER BY subject_name
+    """, (student_id,))
+
+    records = cursor.fetchall()
+    conn.close()
+
+    return records

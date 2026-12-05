@@ -1,99 +1,353 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Admin Dashboard</title>
+    <title>Campus Administration Portal 🏢</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .dashboard-container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .dashboard-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .dashboard-heading p {
+            font-size: 16px;
+        }
+
+        .section-heading {
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: #1e3c72;
+            text-align: left;
+        }
+
+        /* Overview Cards */
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            width: 100%;
+            margin: 25px auto;
+        }
+
+        .overview-grid .dashboard-card {
+            width: 100%;
+            max-width: none;
+            min-height: 175px;
+            margin: 0;
+            padding: 25px 15px;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            box-sizing: border-box;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .overview-grid .dashboard-card h2 {
+            color: #ffffff;
+            font-size: 19px;
+            margin-bottom: 14px;
+        }
+
+        .overview-grid .dashboard-card h1 {
+            color: #ffffff;
+            font-size: 32px;
+            margin: 0;
+        }
+
+        .overview-grid .dashboard-card p {
+            color: #ffffff;
+            font-size: 14px;
+            margin-top: 10px;
+            line-height: 22px;
+        }
+
+        /* Management Cards */
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 850px;
+            margin: 25px auto;
+            align-items: stretch;
+        }
+
+        .actions-grid .login-card {
+            width: 100%;
+            max-width: none;
+            min-height: 200px;
+            margin: 0;
+            padding: 25px;
+            background: #ffffff;
+            border-radius: 14px;
+            border-top: 6px solid #1e3c72;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            box-sizing: border-box;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .actions-grid .login-card h2 {
+            color: #1e3c72;
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .actions-grid .login-card p {
+            color: #555555;
+            font-size: 15px;
+            line-height: 24px;
+            margin-bottom: 15px;
+        }
+
+        .actions-grid .login-card a {
+            width: 100%;
+            max-width: 200px;
+        }
+
+        .actions-grid .login-card button {
+            width: 100%;
+            background: #1e3c72;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .actions-grid .login-card button:hover {
+            background: #16315d;
+        }
+
+        /* Single Academic Card Center */
+
+        .single-card {
+            grid-template-columns: minmax(0, 1fr);
+            max-width: 410px;
+        }
+
+        /* Logout */
+
+        .logout-section {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .logout-section button {
+            width: auto;
+            padding: 10px 25px;
+            background: #c0392b;
+        }
+
+        .logout-section button:hover {
+            background: #962d22;
+        }
+
+        /* Mobile Responsive */
+
+        @media (max-width: 750px) {
+
+            .overview-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .actions-grid {
+                grid-template-columns: 1fr;
+                max-width: 420px;
+            }
+
+        }
+
+        @media (max-width: 450px) {
+
+            .dashboard-container {
+                width: 95%;
+                padding: 10px;
+            }
+
+            .overview-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .overview-grid .dashboard-card {
+                min-height: 145px;
+            }
+
+            .section-heading {
+                font-size: 21px;
+            }
+
+        }
+
+    </style>
 
 </head>
 
 <body>
 
     <nav>
-        <h2>🎓 Admin Dashboard</h2>
+        <h2>🎓 Campus Administration Portal 🏢</h2>
     </nav>
 
-    <div class="hero">
+    <div class="dashboard-container">
 
-        <h1>Welcome Admin 👨‍💼</h1>
+        <!-- Logout -->
 
-        <div class="login-container">
-
-        <div class="login-card">
-            <h2>👨‍🎓 Total Students</h2>
-            <h1>{{ total_students }}</h1>
+        <div class="logout-section">
+            <a href="{{ url_for('admin_logout') }}">
+                <button type="button">Logout</button>
+            </a>
         </div>
 
-        <div class="login-card">
-            <h2>✅ Present Today</h2>
-            <h1>{{ present_today }}</h1>
+        <!-- Dashboard Heading -->
+
+        <div class="dashboard-heading">
+            <h1>Admin Dashboard</h1>
+            <p>Manage students, attendance and academic performance.</p>
         </div>
 
-        <div class="login-card">
-            <h2>❌ Absent Today</h2>
-            <h1>{{ absent_today }}</h1>
+        <!-- Flash Messages -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Dashboard Overview -->
+
+        <h2 class="section-heading">📊 Dashboard Overview</h2>
+
+        <div class="overview-grid">
+
+            <div class="dashboard-card">
+                <h2>👨‍🎓 Total Students</h2>
+                <h1>{{ total_students }}</h1>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>👨‍🏫 Total Teachers</h2>
+                <h1>Not Available</h1>
+                <p>Teacher management not added yet.</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>📚 Total Courses</h2>
+                <h1>{{ total_courses }}</h1>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>🟢 Present Today</h2>
+                <h1>{{ present_today }}</h1>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>🔴 Absent Today</h2>
+                <h1>{{ absent_today }}</h1>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>📋 Attendance Records</h2>
+                <h1>{{ total_attendance }}</h1>
+            </div>
+
         </div>
 
-        <div class="login-card">
-            <h2>📅 Attendance Records</h2>
-            <h1>{{ total_attendance }}</h1>
-        </div>
+        <!-- Student Management -->
 
-        </div>
+        <h2 class="section-heading">🎓 Student Management</h2>
 
-        <br><br>
-        <div class="login-container">
+        <div class="actions-grid">
 
             <div class="login-card">
-
                 <h2>➕ Add Student</h2>
-
-                <p>Add a new student to the database.</p>
+                <p>Register a new student in the portal.</p>
 
                 <a href="{{ url_for('add_student') }}">
-                    <button>Add Student</button>
+                    <button type="button">Add Student</button>
                 </a>
-
             </div>
 
             <div class="login-card">
-
-                <h2>👨‍🎓 Student List</h2>
-
-                <p>View and manage all students.</p>
+                <h2>👨‍🎓 View Students</h2>
+                <p>View, search, edit and delete student details.</p>
 
                 <a href="{{ url_for('students') }}">
-                    <button>View Students</button>
+                    <button type="button">View Students</button>
                 </a>
-
             </div>
 
-            <div class="login-card">
+        </div>
 
+        <!-- Attendance Management -->
+
+        <h2 class="section-heading">📅 Attendance Management</h2>
+
+        <div class="actions-grid">
+
+            <div class="login-card">
                 <h2>📅 Attendance</h2>
+                <p>Mark student attendance.</p>
 
-                <p>Mark attendance for students.</p>
-                <a href="{{ url_for('attendance_report') }}">
-                    <button>📊 Attendance Report</button>
+                <a href="{{ url_for('attendance') }}">
+                    <button type="button">Mark Attendance</button>
                 </a>
-
             </div>
 
             <div class="login-card">
+                <h2>📊 Attendance Report</h2>
+                <p>View attendance statistics and reports.</p>
 
-                <h2>🚪 Logout</h2>
-
-                <p>Exit from the admin dashboard.</p>
-
-                <a href="{{ url_for('home') }}">
-                    <button>Logout</button>
+                <a href="{{ url_for('attendance_report') }}">
+                    <button type="button">View Report</button>
                 </a>
+            </div>
 
+        </div>
+
+        <!-- Academic Management -->
+
+        <h2 class="section-heading">📝 Academic Management</h2>
+
+        <div class="actions-grid single-card">
+
+            <div class="login-card">
+                <h2>📚 Student Marks</h2>
+                <p>Add and update student academic marks.</p>
+
+                <a href="{{ url_for('admin_marks') }}">
+                    <button type="button">Manage Student Marks</button>
+                </a>
             </div>
 
         </div>
@@ -101,5 +355,4 @@
     </div>
 
 </body>
-
 </html>
